@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technicians Touch — Stop Getting Played</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black:#0a0a0a; --charcoal:#141414; --panel:#1a1a1a; --border:#2a2a2a;
+    --orange:#f4600c; --orange2:#ff7c30; --white:#f0ede8; --muted:#888;
+  }
+  html { scroll-behavior: smooth; }
+  body { background:var(--black); color:var(--white); font-family:'Barlow',sans-serif; font-size:17px; line-height:1.6; overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:14px 32px; background:rgba(10,10,10,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+  .logo { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:22px; letter-spacing:0.04em; text-transform:uppercase; color:var(--white); }
+  .logo span { color:var(--orange); }
+  nav a.cta-nav { background:var(--orange); color:#000; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; padding:9px 22px; border-radius:3px; transition:background 0.2s; }
+  nav a.cta-nav:hover { background:var(--orange2); }
+
+  .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 32px 80px; background:linear-gradient(160deg,rgba(244,96,12,0.08) 0%,transparent 50%),var(--black); position:relative; overflow:hidden; }
+  .hero::before { content:'TT'; position:absolute; right:-60px; top:50%; transform:translateY(-50%); font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(280px,35vw,480px); color:rgba(244,96,12,0.04); line-height:1; pointer-events:none; user-select:none; letter-spacing:-0.05em; }
+  .hero-inner { max-width:860px; position:relative; }
+  .eyebrow { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:20px; }
+  .hero h1 { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(52px,9vw,108px); line-height:0.92; letter-spacing:-0.01em; text-transform:uppercase; margin-bottom:28px; }
+  .hero h1 em { color:var(--orange); font-style:normal; }
+  .hero p.sub { font-size:clamp(16px,2.2vw,20px); color:#b0aca6; max-width:580px; margin-bottom:40px; }
+  .hero-ctas { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary { background:var(--orange); color:#000; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; padding:16px 36px; border-radius:3px; transition:background 0.2s,transform 0.15s; display:inline-block; }
+  .btn-primary:hover { background:var(--orange2); transform:translateY(-2px); }
+  .btn-ghost { border:1px solid var(--border); color:var(--white); font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:18px; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 36px; border-radius:3px; transition:border-color 0.2s,color 0.2s; display:inline-block; }
+  .btn-ghost:hover { border-color:var(--orange); color:var(--orange); }
+  .price-note { margin-top:20px; font-size:13px; color:var(--muted); letter-spacing:0.04em; }
+  .price-note strong { color:var(--orange); }
+
+  section { padding:90px 32px; }
+  .section-inner { max-width:1040px; margin:0 auto; }
+  .section-label { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:12px; }
+  .section-title { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(36px,5vw,58px); text-transform:uppercase; line-height:1; margin-bottom:20px; }
+  .section-body { color:#9a9690; max-width:600px; font-size:17px; }
+
+  .problem { background:var(--charcoal); }
+  .problem-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2px; margin-top:52px; }
+  .problem-card { background:var(--panel); padding:36px 28px; border-left:3px solid transparent; transition:border-color 0.2s; }
+  .problem-card:hover { border-color:var(--orange); }
+  .problem-card .icon { font-size:28px; margin-bottom:14px; }
+  .problem-card h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; text-transform:uppercase; margin-bottom:8px; color:var(--white); }
+  .problem-card p { color:var(--muted); font-size:15px; }
+
+  .how { background:var(--black); }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:40px; margin-top:56px; }
+  .step-num { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:72px; color:rgba(244,96,12,0.12); line-height:1; margin-bottom:-10px; }
+  .step h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:22px; text-transform:uppercase; color:var(--white); margin-bottom:8px; }
+  .step p { color:var(--muted); font-size:15px; }
+
+  .network { background:var(--charcoal); }
+  .network-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:2px; margin-top:52px; }
+  .net-card { background:var(--panel); padding:28px 22px; text-align:center; transition:background 0.2s; }
+  .net-card:hover { background:#222; }
+  .net-card .net-icon { font-size:32px; margin-bottom:10px; }
+  .net-card h4 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px; text-transform:uppercase; color:var(--white); margin-bottom:4px; }
+  .net-card p { font-size:13px; color:var(--muted); }
+  .net-card.coming { opacity:0.45; }
+  .net-card.coming h4::after { content:' — SOON'; color:var(--orange); font-size:12px; }
+
+  .value-bar { background:var(--orange); padding:28px 32px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px; text-align:center; }
+  .value-bar p { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(18px,2.8vw,26px); text-transform:uppercase; color:#000; letter-spacing:0.02em; }
+  .value-bar strong { font-weight:900; }
+
+  .pricing { background:var(--black); }
+  .pricing-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2px; margin-top:52px; }
+  .price-card { background:var(--panel); padding:44px 36px; position:relative; }
+  .price-card.featured { background:var(--charcoal); border:1px solid var(--orange); }
+  .price-card .badge { position:absolute; top:-1px; right:28px; background:var(--orange); color:#000; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; padding:4px 12px; }
+  .price-card .amount { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:64px; line-height:1; color:var(--white); }
+  .price-card .amount span { font-size:24px; font-weight:600; color:var(--muted); vertical-align:super; }
+  .price-card .per { font-size:13px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px; }
+  .price-card h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:24px; text-transform:uppercase; margin-bottom:8px; }
+  .price-card .desc { color:var(--muted); font-size:15px; margin-bottom:28px; }
+  .feature-list { list-style:none; margin-bottom:36px; }
+  .feature-list li { padding:10px 0; border-bottom:1px solid var(--border); font-size:15px; color:#c0bcb6; display:flex; gap:10px; align-items:flex-start; }
+  .feature-list li::before { content:'✓'; color:var(--orange); font-weight:700; flex-shrink:0; }
+  .btn-join { display:block; width:100%; background:var(--orange); color:#000; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; padding:16px; border-radius:3px; text-align:center; transition:background 0.2s; border:none; cursor:pointer; }
+  .btn-join:hover { background:var(--orange2); }
+  .btn-join.ghost { background:transparent; border:1px solid var(--border); color:var(--muted); }
+  .btn-join.ghost:hover { border-color:var(--orange); color:var(--white); background:transparent; }
+
+  .referral { background:var(--charcoal); border-top:2px solid var(--orange); border-bottom:2px solid var(--orange); }
+  .referral-inner { max-width:800px; margin:0 auto; text-align:center; }
+  .referral .big { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(40px,7vw,80px); text-transform:uppercase; line-height:1; margin:24px 0; }
+  .referral .big em { color:var(--orange); font-style:normal; }
+  .referral p { color:var(--muted); font-size:17px; max-width:520px; margin:0 auto 32px; }
+  .referral-steps { display:flex; gap:0; flex-wrap:wrap; justify-content:center; margin-bottom:40px; }
+  .ref-step { background:var(--panel); padding:24px 28px; min-width:160px; flex:1; border-right:1px solid var(--border); text-align:center; }
+  .ref-step:last-child { border-right:none; }
+  .ref-step .r-num { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:40px; color:var(--orange); line-height:1; margin-bottom:6px; }
+  .ref-step p { font-size:14px; color:var(--muted); }
+
+  .honesty { background:var(--black); }
+  .honesty-quote { border-left:4px solid var(--orange); padding:28px 36px; background:var(--panel); margin-top:48px; margin-bottom:48px; max-width:700px; }
+  .honesty-quote p { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:clamp(22px,3vw,30px); line-height:1.3; color:var(--white); }
+  .honesty-quote p em { color:var(--orange); font-style:normal; }
+
+  .signup { background:var(--charcoal); }
+  .signup-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:52px; align-items:start; }
+  @media(max-width:700px){.signup-grid{grid-template-columns:1fr;}}
+  .form-group { margin-bottom:20px; }
+  .form-group label { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .form-group input, .form-group select, .form-group textarea { width:100%; background:var(--panel); border:1px solid var(--border); color:var(--white); font-family:'Barlow',sans-serif; font-size:16px; padding:14px 16px; border-radius:3px; outline:none; transition:border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--orange); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .form-group select option { background:var(--panel); }
+  .form-submit { width:100%; background:var(--orange); color:#000; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; padding:18px; border:none; border-radius:3px; cursor:pointer; transition:background 0.2s; margin-top:8px; }
+  .form-submit:hover { background:var(--orange2); }
+  .signup-pitch h3 { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:36px; text-transform:uppercase; margin-bottom:16px; }
+  .signup-pitch p { color:var(--muted); margin-bottom:20px; }
+  .signup-pitch .highlight { background:var(--panel); border-left:3px solid var(--orange); padding:16px 20px; font-size:15px; color:#b0aca6; margin-top:24px; }
+
+  footer { background:#080808; border-top:1px solid var(--border); padding:40px 32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  footer .logo-f { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:20px; text-transform:uppercase; color:var(--white); }
+  footer .logo-f span { color:var(--orange); }
+  footer p { font-size:13px; color:#555; }
+
+  .success-msg { display:none; background:#1a2e1a; border:1px solid #2d6a2d; border-radius:3px; padding:20px 24px; color:#7ecf7e; font-size:16px; margin-top:16px; }
+
+  @media(max-width:600px){
+    nav{padding:12px 20px;}
+    section{padding:70px 20px;}
+    .hero{padding:100px 20px 70px;}
+    .hero::before{display:none;}
+    .ref-step{min-width:130px;}
+    footer{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Technicians<span>Touch</span></div>
+  <a href="#join" class="cta-nav">Join — $5/mo</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Insider Access. No Agenda. Just the Truth.</p>
+    <h1>Stop Getting<br><em>Played</em><br>By People<br>Who Want<br>Your Money.</h1>
+    <p class="sub">You walk into a shop not knowing if you actually need what they're selling. They know that. That's the game. Technicians Touch puts a pro in your corner — one who has zero reason to lie to you.</p>
+    <div class="hero-ctas">
+      <a href="#join" class="btn-primary">Get Access — $5/Month</a>
+      <a href="#network" class="btn-ghost">See The Network</a>
+    </div>
+    <p class="price-note">Cancel anytime. No contracts. <strong>First month free with 5 referrals.</strong></p>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="section-inner">
+    <p class="section-label">The Problem</p>
+    <h2 class="section-title">Every Industry Has<br>The Same Con</h2>
+    <p class="section-body">Shops survive on customers who don't know any better. You don't need to know better — you need someone who does, on your side.</p>
+    <div class="problem-grid">
+      <div class="problem-card"><div class="icon">🔧</div><h3>Mechanic Says You Need It</h3><p>But do you? Or does his month depend on the upsell? You have no way to know... until now.</p></div>
+      <div class="problem-card"><div class="icon">🛞</div><h3>Tire Shop Has a Sale</h3><p>Great deal or are they moving old stock? A tech who works in the industry tells you in 30 seconds.</p></div>
+      <div class="problem-card"><div class="icon">⚖️</div><h3>Lawyer Quotes You Big</h3><p>Is that fair? Is it necessary? Do you even need a lawyer? Ask someone with no invoice on the line.</p></div>
+      <div class="problem-card"><div class="icon">🪟</div><h3>Glass, Tint, Body, Paint</h3><p>Quote shopping wastes hours. Getting a straight answer takes one text to the right person.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="section-inner">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">Dead Simple.</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h3>You Join</h3><p>$5 a month. Less than a gas station coffee every week. Full access to the network from day one.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>You Reach Out</h3><p>Before you spend money on anything in the network — tires, legal, body work, storage, home repair — you contact us first.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>You Get the Truth</h3><p>We tap the right insider. They tell you if the job is real, if the price is fair, or if you're getting played. No agenda. No commission.</p></div>
+      <div class="step"><div class="step-num">04</div><h3>You Save Money</h3><p>One honest answer pays for a year of membership. Partner discounts unlock 5% off across the network on top of that.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="network" id="network">
+  <div class="section-inner">
+    <p class="section-label">The Network</p>
+    <h2 class="section-title">Insiders Across<br>Every Industry<br>You Actually Use</h2>
+    <p class="section-body">The network grows every week. Every new connection adds more value to your membership — at the same $5.</p>
+    <div class="network-grid">
+      <div class="net-card"><div class="net-icon">⚖️</div><h4>Legal</h4><p>Lawyers with no reason to pad your bill</p></div>
+      <div class="net-card"><div class="net-icon">🔧</div><h4>Mechanics</h4><p>Know if the repair is real before you approve it</p></div>
+      <div class="net-card"><div class="net-icon">🪟</div><h4>Auto Glass</h4><p>OEM vs aftermarket — know what you need</p></div>
+      <div class="net-card"><div class="net-icon">🎨</div><h4>Tint & Film</h4><p>Quality grades, fair pricing, who to trust</p></div>
+      <div class="net-card"><div class="net-icon">🏎️</div><h4>Body & Paint</h4><p>Is that estimate reasonable? We'll tell you.</p></div>
+      <div class="net-card"><div class="net-icon">🛞</div><h4>Tires</h4><p>Do you need them or do they need the sale?</p></div>
+      <div class="net-card"><div class="net-icon">🚿</div><h4>Closets & Storage</h4><p>Design upsells are real. Know what's worth it.</p></div>
+      <div class="net-card"><div class="net-icon">🏠</div><h4>Home Services</h4><p>Plumbing, HVAC, electric — don't get quoted to death</p></div>
+      <div class="net-card coming"><div class="net-icon">🔌</div><h4>Auto Electric</h4><p>Diagnostics you can trust</p></div>
+      <div class="net-card coming"><div class="net-icon">🛡️</div><h4>Insurance</h4><p>Coverage gaps, claim guidance</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="value-bar">
+  <p>One honest answer from a mechanic <strong>pays for 2 years of membership.</strong> One legal question saves you <strong>hundreds.</strong> This pays for itself the first time you use it.</p>
+</div>
+
+<section class="honesty">
+  <div class="section-inner">
+    <p class="section-label">The Point</p>
+    <h2 class="section-title">Your Choice Back.</h2>
+    <div class="honesty-quote">
+      <p>"You go to the tire shop and you never know — <em>do you need the tires, or do they need the sale?</em> Now you can ask someone who has no skin in the game. Just their honest opinion."</p>
+    </div>
+    <p class="section-body" style="max-width:680px;">That's it. That's Technicians Touch. You walk into any shop, any service call, any legal situation — and for the first time, you have backup. Someone in the business who's on your side. Not theirs.</p>
+  </div>
+</section>
+
+<section class="pricing" id="join">
+  <div class="section-inner">
+    <p class="section-label">Membership</p>
+    <h2 class="section-title">One Price.<br>No Bullshit.</h2>
+    <div class="pricing-cards">
+      <div class="price-card featured">
+        <div class="badge">Most Popular</div>
+        <div class="amount"><span>$</span>5</div>
+        <div class="per">per month — cancel anytime</div>
+        <h3>Full Membership</h3>
+        <p class="desc">Everything. The whole network. Every connection. One flat rate that never goes up as the network grows.</p>
+        <ul class="feature-list">
+          <li>Access to the full insider network</li>
+          <li>Honest second opinions before you spend</li>
+          <li>5% partner discounts where available</li>
+          <li>Direct contact — no app, no queue</li>
+          <li>Network grows, price stays flat</li>
+          <li>Add a partner — "Hunny, It's Done" — extra 5% off</li>
+        </ul>
+        <a href="#contact-form" class="btn-join">Join Now — $5/Month</a>
+      </div>
+      <div class="price-card">
+        <div class="amount"><span>$</span>1</div>
+        <div class="per">per month — first 3 months</div>
+        <h3>Referral Deal</h3>
+        <p class="desc">Bring 5 friends or family. Your first 3 months drop to a dollar. After that, standard $5/month — still the best $5 you spend.</p>
+        <ul class="feature-list">
+          <li>Same full membership, same access</li>
+          <li>Your crew gets in at $5/month too</li>
+          <li>Everyone saves together</li>
+          <li>More members = stronger network for all</li>
+        </ul>
+        <a href="#contact-form" class="btn-join ghost">Join With Friends</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="referral">
+  <div class="section-inner referral-inner">
+    <p class="section-label">Referral Program</p>
+    <div class="big">Bring 5.<br><em>Pay $1.</em></div>
+    <p>Five people. Family, friends, whoever. They join at $5/month. You get your first 3 months for a dollar. Everyone wins — and the network gets stronger for all of you.</p>
+    <div class="referral-steps">
+      <div class="ref-step"><div class="r-num">5</div><p>Friends or family join</p></div>
+      <div class="ref-step"><div class="r-num">$1</div><p>Your cost/month for 3 months</p></div>
+      <div class="ref-step"><div class="r-num">$5</div><p>Standard rate after that</p></div>
+      <div class="ref-step"><div class="r-num">∞</div><p>Keep referring, keep saving</p></div>
+    </div>
+    <a href="#contact-form" class="btn-primary">Claim the Referral Deal</a>
+  </div>
+</section>
+
+<section class="signup" id="contact-form">
+  <div class="section-inner">
+    <p class="section-label">Get In</p>
+    <h2 class="section-title">Join The Network.</h2>
+    <div class="signup-grid">
+      <div>
+        <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="Your first name"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Your last name"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="you@email.com"></div>
+        <div class="form-group"><label>Phone (for texts)</label><input type="tel" id="phone" placeholder="(555) 000-0000"></div>
+        <div class="form-group"><label>How'd You Hear About Us?</label>
+          <select id="source">
+            <option value="">Select one...</option>
+            <option>Friend or family referred me</option>
+            <option>Email</option>
+            <option>Text message</option>
+            <option>Social media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Referral Name (optional)</label><input type="text" id="referral" placeholder="Who referred you?"></div>
+        <div class="form-group"><label>What Do You Need Help With? (optional)</label><textarea id="message" placeholder="Car trouble, legal question, home repair quote... anything on your mind."></textarea></div>
+        <button class="form-submit" onclick="handleSubmit()">Submit — I'm In</button>
+        <div class="success-msg" id="success-msg">✅ Got it. You'll hear from us within 24 hours to get your membership set up. Welcome to the network.</div>
+      </div>
+      <div class="signup-pitch">
+        <h3>What Happens Next</h3>
+        <p>Once you submit, you'll get a direct response within 24 hours. We'll confirm your membership, collect your $5, and from that point on — you reach out any time you need a straight answer.</p>
+        <p>No app to learn. No platform. Just direct access to someone who knows the industry you're dealing with and has no reason to mislead you.</p>
+        <div class="highlight"><strong style="color:var(--orange);">Bringing friends?</strong><br>List their names or have them sign up with your name in the referral field. Once we confirm 5 referrals, your first 3 months drop to $1/month automatically.</div>
+        <div class="highlight" style="margin-top:16px;"><strong style="color:var(--orange);">"Hunny, It's Done"</strong><br>Add a spouse or partner to your account and unlock an additional 5% off across partner discounts. One membership, two people covered.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-f">Technicians<span>Touch</span></div>
+  <p>© 2025 Technicians Touch. Built for people who are tired of getting played.</p>
+</footer>
+
+<script>
+function handleSubmit() {
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  if (!fname || !email) { alert('Please enter at least your name and email address.'); return; }
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }, 800);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+</script>
+</body>
+</html>
